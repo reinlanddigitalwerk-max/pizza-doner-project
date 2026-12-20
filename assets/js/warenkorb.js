@@ -115,6 +115,7 @@ window.Warenkorb = (function () {
     var offen = zeiten(s.modus).length > 0;
     var grund = '';
     if (!anzahl) grund = 'leer';
+    else if (SHOP.demo) grund = 'demo';               // Demo-Kopie (tools/demo.py): nur ansehen, nicht bestellen
     else if (s.modus === 'lieferung' && !z) grund = 'plz';
     else if (fehlt > 0) grund = 'min';
     else if (pause) grund = 'pause';
@@ -221,11 +222,12 @@ window.Warenkorb = (function () {
     }
 
     if (opt.kasse) {
-      var label = { leer: 'Zur Kasse', plz: 'Erst Postleitzahl wählen', min: 'Mindestbestellwert nicht erreicht', zu: 'Gerade geschlossen', pause: 'Vorübergehend geschlossen' }[sm.grund] ||
+      var label = { demo: 'Nur Demo – hier keine Bestellung', leer: 'Zur Kasse', plz: 'Erst Postleitzahl wählen', min: 'Mindestbestellwert nicht erreicht', zu: 'Gerade geschlossen', pause: 'Vorübergehend geschlossen' }[sm.grund] ||
         'Zur Kasse · ' + euro(sm.waren);
       html += sm.bereit
         ? '<a class="btn btn--primary basket__go" href="kasse.html">' + label + '</a>'
         : '<button class="btn btn--primary basket__go" type="button" disabled>' + label + '</button>';
+      if (sm.grund === 'demo') html += '<p class="basket__hint basket__hint--center">Bestellen geht auf <a href="https://neusser-doner-pizza.de/speisekarte.html">neusser-doner-pizza.de</a>.</p>';
       if (sm.grund === 'pause') html += '<p class="basket__hint basket__hint--center">' + esc(PAUSE_TEXT) + '</p>';
       if (sm.grund === 'zu') html += '<p class="basket__hint basket__hint--center">' + (s.modus === 'lieferung' ? 'Lieferung' : 'Abholung') + ' wieder ' + esc(oeffnungText(s.modus)) + '.</p>';
     }
@@ -271,7 +273,7 @@ window.Warenkorb = (function () {
   var serverInfo = null;
   var pauseUhr = null;
   function serverFragen() {
-    serverInfo = fetch('api/checkout.php', { cache: 'no-store' })
+    serverInfo = SHOP.demo ? Promise.resolve({}) : fetch('api/checkout.php', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; });   // kein PHP (z. B. GitHub Pages) – dann keine Pause
     serverInfo.then(function (j) {
