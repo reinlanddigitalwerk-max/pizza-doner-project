@@ -119,7 +119,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -207,7 +223,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1176,7 +1208,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1197,7 +1245,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         },
         {
@@ -1223,7 +1287,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1245,7 +1325,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1273,7 +1369,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1294,7 +1406,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         }
        ]
@@ -1341,7 +1469,23 @@
        "mehrfach": true,
        "auswahl": [
         {
-         "name": "ohne Salat",
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
          "aufpreis": 0.0
         },
         {
@@ -1359,7 +1503,35 @@
      "aktiv": true,
      "preis": 7.0,
      "bild": "pomm-doener-reis",
-     "allergene": "G,12,2"
+     "allergene": "G,12,2",
+     "optionen": [
+      {
+       "titel": "Was möchtest du nicht?",
+       "mehrfach": true,
+       "auswahl": [
+        {
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
+         "aufpreis": 0.0
+        }
+       ]
+      }
+     ]
     },
     {
      "nr": "191",
@@ -1368,7 +1540,35 @@
      "aktiv": true,
      "preis": 7.0,
      "bild": "pomm-doener-salat",
-     "allergene": "G,12,2"
+     "allergene": "G,12,2",
+     "optionen": [
+      {
+       "titel": "Was möchtest du nicht?",
+       "mehrfach": true,
+       "auswahl": [
+        {
+         "name": "ohne Rotkohl",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Eisberg",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Zwiebeln",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Tomaten",
+         "aufpreis": 0.0
+        },
+        {
+         "name": "ohne Gurken",
+         "aufpreis": 0.0
+        }
+       ]
+      }
+     ]
     },
     {
      "nr": "157",

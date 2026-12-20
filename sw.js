@@ -1,6 +1,6 @@
 // Wird von tools/build_pages.py erzeugt – nicht von Hand ändern.
 // Seiten: erst Netz, sonst gespeicherte Fassung. Bilder, CSS, JS: sofort aus dem Speicher, im Hintergrund erneuern.
-const STAND = 'neusser-e621df6073';
+const STAND = 'neusser-14dc7ab861';
 const VORAB = [
   "./",
   "index.html",
@@ -17,7 +17,7 @@ const VORAB = [
   "assets/js/nav.js?v=800c105c",
   "assets/js/offers-data.js?v=b0c54be4",
   "assets/js/shop-daten.js?v=75808c05",
-  "assets/js/warenkorb.js?v=0f1369a0",
+  "assets/js/warenkorb.js?v=957366ca",
   "assets/img/logo.webp",
   "assets/img/muster-imbiss.svg",
   "assets/img/dishes/angebot-burger.webp",
