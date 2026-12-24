@@ -2541,8 +2541,8 @@
     },
     {
      "nr": "B2",
-     "name": "Kalb Deluxe Bowl",
-     "beschreibung": "Saftiges Kalb-Dönerfleisch mit Reis, frischem Salat, Kichererbsen, Avocado, Mais, Tomaten und Kidneybohnen",
+     "name": "Lamm Deluxe Bowl",
+     "beschreibung": "Saftiges Lamm-Dönerfleisch mit Reis, frischem Salat, Kichererbsen, Avocado, Mais, Tomaten und Kidneybohnen",
      "aktiv": true,
      "preis": 12.9,
      "bild": "bowl-lamm",
