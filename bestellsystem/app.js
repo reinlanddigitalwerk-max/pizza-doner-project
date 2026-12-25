@@ -601,16 +601,18 @@
   function pauseZeigen(p) {
     var leiste = $('[data-pausiert]');
     leiste.hidden = !p;
+    leiste.classList.toggle('pausiert--stopp', !!(p && p.offen));
     $('[data-pause-oeffnen]').hidden = !!p;
     if (p) {
-      $('[data-pause-text]').textContent = p.offen ? 'bis du wieder öffnest' : 'bis ' + uhr(new Date(p.bis * 1000).toISOString()) + ' Uhr – danach automatisch wieder offen';
+      $('[data-pause-titel]').textContent = p.offen ? '⛔ Website-Bestellungen gestoppt' : '⏸ Website-Bestellungen pausiert';
+      $('[data-pause-text]').textContent = p.offen ? 'Bleibt aus, bis du auf „Wieder öffnen“ tippst.' : 'bis ' + uhr(new Date(p.bis * 1000).toISOString()) + ' Uhr – danach automatisch wieder offen';
     }
   }
   function pauseSetzen(minuten, knopf) {
     if (knopf) knopf.disabled = true;
     return api('POST', { aktion: 'pause', minuten: minuten }).then(function (j) {
       pauseZeigen(j.pause);
-      melden(j.pause ? 'Online-Bestellungen pausiert.' : 'Wieder geöffnet – Bestellungen kommen wieder an.');
+      melden(!j.pause ? 'Wieder geöffnet – Bestellungen kommen wieder an.' : j.pause.offen ? 'Website-Bestellungen gestoppt.' : 'Website-Bestellungen pausiert.');
     }).catch(function (err) { melden(err.message, true); })
       .then(function () { if (knopf) knopf.disabled = false; });
   }

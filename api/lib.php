@@ -480,8 +480,8 @@ function system_an(): bool
 const PAUSE_TEXT = 'Das Restaurant ist vorübergehend geschlossen. Bitte versuche es später noch einmal.';
 
 /**
- * Läuft gerade eine Pause? Dann ['bis' => Unix-Zeit] (Ende der Pause), sonst null.
- * „Bis ich wieder öffne“ endet spätestens am nächsten Morgen um 5 Uhr, damit eine vergessene Pause nicht den nächsten Tag kostet.
+ * Läuft gerade eine Pause? Dann ['bis' => Unix-Zeit, 'offen' => false] (feste Zeit) bzw. ['bis' => 0, 'offen' => true]
+ * (manueller Stopp: gilt, bis am Tablet „Wieder öffnen“ getippt wird – endet nie von selbst), sonst null.
  */
 function pause_status(): ?array
 {
@@ -490,11 +490,14 @@ function pause_status(): ?array
         return null;
     }
     $p = json_decode((string) file_get_contents($f), true);
+    if (!empty($p['offen'])) {
+        return ['bis' => 0, 'offen' => true];
+    }
     $bis = (int) ($p['bis'] ?? 0);
-    return $bis > time() ? ['bis' => $bis, 'offen' => !empty($p['offen'])] : null;
+    return $bis > time() ? ['bis' => $bis, 'offen' => false] : null;
 }
 
-/** Pause setzen: $minuten > 0 für eine feste Zeit, 0 = bis wieder geöffnet wird, null = Pause beenden */
+/** Pause setzen: $minuten > 0 für eine feste Zeit, 0 = manueller Stopp bis wieder geöffnet wird, null = Pause beenden */
 function pause_setzen(?int $minuten): ?array
 {
     $f = ordner() . '/.pause';
@@ -502,7 +505,7 @@ function pause_setzen(?int $minuten): ?array
         if (is_file($f)) unlink($f);
         return null;
     }
-    $bis = $minuten > 0 ? time() + $minuten * 60 : jetzt()->modify('+1 day')->setTime(5, 0)->getTimestamp();
+    $bis = $minuten > 0 ? time() + $minuten * 60 : 0;
     file_put_contents($f, json_encode(['seit' => jetzt()->format('c'), 'bis' => $bis, 'offen' => $minuten === 0]), LOCK_EX);
     return pause_status();
 }

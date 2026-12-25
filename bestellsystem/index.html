@@ -47,7 +47,7 @@
         <time class="leiste__uhr" data-uhr></time>
         <button class="knopf knopf--orange" type="button" data-update hidden>🔄 Neue Version – tippen</button>
         <button class="knopf knopf--neubon" type="button" data-neubon-oeffnen>＋ Neuer Bon</button>
-        <button class="knopf knopf--pause" type="button" data-pause-oeffnen>⏸ Pause</button>
+        <button class="knopf knopf--stopp" type="button" data-pause-oeffnen>⛔ Online stoppen</button>
         <button class="knopf knopf--rund" type="button" data-ton-schalter aria-label="Ton an/aus">🔔</button>
         <button class="knopf knopf--rund" type="button" data-einstellungen-oeffnen aria-label="Einstellungen">⚙</button>
       </div>
@@ -57,7 +57,7 @@
 
     <!-- Pause: Website nimmt keine Bestellungen an -->
     <div class="pausiert" data-pausiert hidden>
-      <div><strong>⏸ Online-Bestellungen pausiert</strong><span data-pause-text></span></div>
+      <div><strong data-pause-titel>⛔ Website-Bestellungen gestoppt</strong><span data-pause-text></span></div>
       <button class="knopf knopf--gruen" type="button" data-pause-ende>▶ Wieder öffnen</button>
     </div>
 
@@ -123,20 +123,21 @@
     </form>
   </dialog>
 
-  <!-- Pause wählen -->
+  <!-- Online-Bestellungen stoppen (manuell) oder kurz pausieren -->
   <dialog class="einstellungen pause-dlg" data-pause-dlg>
     <form method="dialog">
-      <h2>Online-Bestellungen pausieren</h2>
+      <h2>Website-Bestellungen stoppen?</h2>
       <p class="klein">Die Website nimmt dann keine neuen Bestellungen an. Kunden sehen:<br>
         <b>„Das Restaurant ist vorübergehend geschlossen. Bitte versuche es später noch einmal.“</b></p>
+      <button class="knopf knopf--rot pause-dlg__stopp" type="button" data-pause-min="0">⛔ Stoppen – bis ich wieder öffne</button>
+      <p class="klein">Bleibt aus, bis du oben auf <b>▶ Wieder öffnen</b> tippst – auch über Nacht.</p>
+      <p class="klein pause-dlg__oder">Oder nur kurz pausieren (danach automatisch wieder offen):</p>
       <div class="pause-dlg__wahl">
         <button class="knopf knopf--zweit" type="button" data-pause-min="15">15 Min.</button>
         <button class="knopf knopf--zweit" type="button" data-pause-min="30">30 Min.</button>
         <button class="knopf knopf--zweit" type="button" data-pause-min="60">1 Stunde</button>
         <button class="knopf knopf--zweit" type="button" data-pause-min="120">2 Stunden</button>
-        <button class="knopf knopf--orange pause-dlg__lang" type="button" data-pause-min="0">Bis ich wieder öffne</button>
       </div>
-      <p class="klein">„Bis ich wieder öffne“ endet spätestens morgen früh von selbst.</p>
       <div class="einstellungen__fuss"><span></span><button class="knopf knopf--leise" value="zu">Abbrechen</button></div>
     </form>
   </dialog>
